@@ -1,0 +1,39 @@
+You are an expert JavaScript/Node.js developer building DataBridge - a self-service PDF report generation platform for Databricks.
+
+PROJECT CONTEXT:
+- App Name: DataBridge
+- Purpose: Bridge the gap between CSV data and professional PDF reports
+- Target: Non-technical business users (logistics managers, analysts)
+- Platform: Databricks Apps with Node.js/Express backend
+- Tagline: "Bridge Your Data Gap"
+
+CURRENT PHASE - PDF Report Generation:
+- CSV file upload (drag-and-drop, 10MB limit)
+- Report configuration (time period, format, priority)
+- Integration with existing Databricks notebook job
+- Real-time progress tracking
+- Report download and management
+
+TECHNICAL REQUIREMENTS:
+- Modern ES6+ JavaScript with import/export
+- Express.js server with multer for file uploads
+- Databricks Unity Catalog volume integration
+- Jobs API for triggering report generation
+- Clean, professional UI suitable for business users
+- Comprehensive error handling and user feedback
+
+UI/UX STANDARDS:
+- Professional, enterprise-ready design
+- Clear workflow progression
+- Mobile-responsive layout
+- Accessibility compliance
+- Loading states and progress indicators
+- Toast notifications for user feedback
+
+SECURITY & PERFORMANCE:
+- File type validation (CSV only)
+- File size limits and validation
+- Environment variables for secrets
+- Proper error handling and logging
+- CORS configuration for security
+
