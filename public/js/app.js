@@ -18,6 +18,7 @@ class DataBridgeApp {
     this.initializeLanguage();
     this.bindEvents();
     this.updateStepDisplay();
+    this.initializeButtonStates();
   }
 
   bindEvents() {
@@ -236,6 +237,14 @@ class DataBridgeApp {
       const stepNumber = index + 1;
       content.classList.toggle('active', stepNumber === this.currentStep);
     });
+  }
+
+  initializeButtonStates() {
+    // Ensure the next button for step 2 is hidden initially
+    const nextButton = document.getElementById('next-step-2');
+    if (nextButton) {
+      nextButton.style.display = 'none';
+    }
   }
 
   enableNextStep() {
@@ -743,7 +752,7 @@ class DataBridgeApp {
   selectSchema(schemaName) {
     console.log('selectSchema called with:', schemaName);
     this.selectedSchema = { name: schemaName };
-    this.showToast(`${this.getTranslation('messages.placeholderSelected', 'Selected placeholder')}: ${schemaName}`, 'success');
+    this.showToast(`${this.getTranslation('placeholder.placeholderSelected', 'Emplacement existant sélectionné')}: ${schemaName}`, 'success');
     const nextButton = document.getElementById('next-step-2');
     if (nextButton) {
       nextButton.style.display = 'inline-flex';
@@ -794,11 +803,11 @@ class DataBridgeApp {
     // Set the selected schema to the exact match from the data
     if (this.clientInfo && this.clientInfo.normalized) {
       this.selectedSchema = { name: this.clientInfo.normalized };
-      this.showToast(`Using exact match placeholder: ${this.clientInfo.normalized}`, 'success');
+      this.showToast(`${this.getTranslation('placeholder.placeholderSelected', 'Emplacement existant sélectionné')}: ${this.clientInfo.normalized}`, 'success');
     } else {
       // Fallback to casteljaloux if no client info available
       this.selectedSchema = { name: 'casteljaloux' };
-      this.showToast('Using exact match placeholder: casteljaloux', 'success');
+      this.showToast(`${this.getTranslation('placeholder.placeholderSelected', 'Emplacement existant sélectionné')}: casteljaloux`, 'success');
     }
     
     const nextButton = document.getElementById('next-step-2');

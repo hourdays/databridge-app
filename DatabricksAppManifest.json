@@ -1,0 +1,82 @@
+{
+  "name": "databridge",
+  "version": "1.0.0",
+  "description": "Self-service PDF report generation platform for Databricks - Bridge Your Data Gap",
+  "author": {
+    "name": "DataBridge Team",
+    "email": "team@databridge.app"
+  },
+  "app_type": "web",
+  "runtime": {
+    "type": "nodejs",
+    "version": "18"
+  },
+  "entry_point": "server.js",
+  "port": 8000,
+  "environment_variables": [
+    "DATABRICKS_WORKSPACE_URL",
+    "DATABRICKS_ACCESS_TOKEN",
+    "DATABRICKS_WORKSPACE_ID",
+    "DATABRICKS_WAREHOUSE_ID",
+    "DATABRICKS_JOB_ID",
+    "NODE_ENV",
+    "PORT",
+    "HOST",
+    "LOG_LEVEL"
+  ],
+  "dependencies": [
+    "express",
+    "multer",
+    "cors",
+    "helmet",
+    "compression",
+    "dotenv",
+    "axios",
+    "csv-parser",
+    "csv-parse",
+    "joi",
+    "winston",
+    "express-rate-limit",
+    "express-validator",
+    "mime-types",
+    "file-type",
+    "uuid",
+    "moment",
+    "lodash"
+  ],
+  "static_assets": [
+    "public/",
+    "public/css/",
+    "public/js/",
+    "public/images/",
+    "public/locales/"
+  ],
+  "health_check": {
+    "endpoint": "/api/health",
+    "method": "GET"
+  },
+  "permissions": [
+    "databricks:read",
+    "databricks:write",
+    "databricks:jobs:read",
+    "databricks:jobs:write",
+    "databricks:workspace:read",
+    "databricks:workspace:write",
+    "databricks:unity-catalog:read",
+    "databricks:unity-catalog:write"
+  ],
+  "metadata": {
+    "category": "Data Analysis",
+    "tags": ["pdf", "reports", "csv", "self-service", "databricks", "analytics"],
+    "documentation": "https://github.com/your-org/databridge",
+    "repository": "https://github.com/your-org/databridge.git"
+  },
+  "deployment": {
+    "strategy": "rolling",
+    "replicas": 1,
+    "resources": {
+      "cpu": "1",
+      "memory": "2Gi"
+    }
+  }
+}

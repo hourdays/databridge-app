@@ -1,0 +1,64 @@
+# Databricks ignore file
+# Files and directories to exclude when uploading to Databricks workspace
+
+# Git repository
+.git/
+.gitignore
+
+# Development files
+node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Test files
+test/
+tests/
+*.test.js
+*.spec.js
+
+# Build artifacts
+dist/
+build/
+
+# Upload directories (will be created by the app)
+uploads/
+
+# Log files
+logs/
+
+# Backup files
+*.backup
+*.bak
+
+# Reference directories (removed - no longer needed)
+quiz-app-databricks/
+
+# Documentation (keep these for reference)
+# README.md
+# DEPLOYMENT.md

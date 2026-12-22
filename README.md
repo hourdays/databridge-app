@@ -198,9 +198,40 @@ This is an alpha version. For contributions:
 
 [Add your license information here]
 
+## 🚀 Databricks App Deployment
+
+DataBridge can be deployed as a Databricks app for production use.
+
+### Quick Deployment
+
+1. **Set up environment variables**
+   ```bash
+   cp env.example .env
+   # Edit .env with your Databricks configuration
+   ```
+
+2. **Deploy to Databricks**
+   ```bash
+   npm run deploy
+   ```
+
+3. **Access your app**
+   - Go to your Databricks workspace
+   - Navigate to Apps section
+   - Launch your DataBridge app
+
+### Available Scripts
+
+- `npm run deploy` - Full deployment to Databricks
+- `npm run deploy:upload` - Upload files to Databricks workspace
+- `npm run deploy:create` - Create app using manifest
+
+For detailed deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## 🚧 Roadmap
 
 ### Planned Features
+- [x] Databricks app deployment
 - [ ] Additional report templates
 - [ ] Email notifications
 - [ ] User authentication
